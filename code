@@ -1,0 +1,34 @@
+#include <iostream>
+#include <string>
+#include <sstream>
+using namespace std;
+
+int main() {
+    string text, word;
+    string n[3];
+
+    cout << "Введіть речення: ";
+    getline(cin, text);
+    stringstream ss(text);
+
+    cout << "Введіть три літери через пробіл: ";
+    for (int i = 0; i < 3; i++) {
+        cin >> n[i];
+    }
+    
+    cout << "Знайдені слова: ";
+
+    while (ss >> word) {
+        if (word.back() == '.' || word.back() == ‘,’)
+            word.pop_back();
+
+        for (string i : n) {
+            if (word.substr(0, i.size()) == i) {
+                cout << word << " ";
+                break;
+            }
+        }
+    }
+
+    return 0;
+}
